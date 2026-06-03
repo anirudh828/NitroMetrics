@@ -1114,7 +1114,7 @@ body.compact .compact-container {
 
 /* Settings Modal */
 .modal-overlay {
-  position: fixed;
+  position: absolute;
   top: 48px; /* Below titlebar */
   left: 0;
   width: 100%;
@@ -1125,13 +1125,16 @@ body.compact .compact-container {
   align-items: flex-start;
   z-index: 1000;
   opacity: 1;
-  transition: opacity 0.3s ease;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
   overflow-y: auto;
 }
 
 .modal-overlay.hidden {
-  opacity: 0;
-  pointer-events: none;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  display: flex !important;
 }
 
 .modal-content {
@@ -1217,4 +1220,8 @@ body.compact .compact-container {
 
 .settings-select option {
   background: var(--bg-card);
+}
+
+.hidden {
+  display: none !important;
 }

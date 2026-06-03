@@ -330,10 +330,14 @@ app.whenReady().then(() => {
 
   ipcMain.on('save-settings', (event, settings) => {
     if (settings.startOnBoot !== undefined) {
-      app.setLoginItemSettings({
-        openAtLogin: settings.startOnBoot,
-        args: settings.startMinimized ? ['--hidden'] : []
-      });
+      try {
+        app.setLoginItemSettings({
+          openAtLogin: settings.startOnBoot,
+          args: settings.startMinimized ? ['--hidden'] : []
+        });
+      } catch (err) {
+        console.error('Failed to set login item settings:', err);
+      }
     }
     
     if (settings.minimizeToTrayOnClose !== undefined) {

@@ -135,22 +135,22 @@ let currentSettings = {
 };
 
 function saveAndApplySettings() {
-  localStorage.setItem('nitrometrics-boot', setBoot.checked);
-  localStorage.setItem('nitrometrics-min-start', setMinStart.checked);
-  localStorage.setItem('nitrometrics-tray', setTray.checked);
-  localStorage.setItem('nitrometrics-interval', setIntervalSelect.value);
-  localStorage.setItem('nitrometrics-temp', setTemp.value);
-  localStorage.setItem('nitrometrics-theme', setThemeModal.value);
-  localStorage.setItem('nitrometrics-autoclean', setAutoclean.checked);
+  if (setBoot) localStorage.setItem('nitrometrics-boot', setBoot.checked);
+  if (setMinStart) localStorage.setItem('nitrometrics-min-start', setMinStart.checked);
+  if (setTray) localStorage.setItem('nitrometrics-tray', setTray.checked);
+  if (setIntervalSelect) localStorage.setItem('nitrometrics-interval', setIntervalSelect.value);
+  if (setTemp) localStorage.setItem('nitrometrics-temp', setTemp.value);
+  if (setThemeModal) localStorage.setItem('nitrometrics-theme', setThemeModal.value);
+  if (setAutoclean) localStorage.setItem('nitrometrics-autoclean', setAutoclean.checked);
 
   currentSettings = {
-    startOnBoot: setBoot.checked,
-    startMinimized: setMinStart.checked,
-    minimizeToTrayOnClose: setTray.checked,
-    updateInterval: setIntervalSelect.value,
-    tempUnit: setTemp.value,
-    theme: setThemeModal.value,
-    autoClean: setAutoclean.checked
+    startOnBoot: setBoot ? setBoot.checked : false,
+    startMinimized: setMinStart ? setMinStart.checked : false,
+    minimizeToTrayOnClose: setTray ? setTray.checked : false,
+    updateInterval: setIntervalSelect ? setIntervalSelect.value : '1000',
+    tempUnit: setTemp ? setTemp.value : 'C',
+    theme: setThemeModal ? setThemeModal.value : 'cyan',
+    autoClean: setAutoclean ? setAutoclean.checked : false
   };
 
   applyTheme(currentSettings.theme);
@@ -162,28 +162,32 @@ function saveAndApplySettings() {
 
 // Initialize UI from state
 if (btnSettings) {
-  setBoot.checked = currentSettings.startOnBoot;
-  setMinStart.checked = currentSettings.startMinimized;
-  setTray.checked = currentSettings.minimizeToTrayOnClose;
-  setIntervalSelect.value = currentSettings.updateInterval;
-  setTemp.value = currentSettings.tempUnit;
-  setThemeModal.value = currentSettings.theme;
-  setAutoclean.checked = currentSettings.autoClean;
+  if (setBoot) setBoot.checked = currentSettings.startOnBoot;
+  if (setMinStart) setMinStart.checked = currentSettings.startMinimized;
+  if (setTray) setTray.checked = currentSettings.minimizeToTrayOnClose;
+  if (setIntervalSelect) setIntervalSelect.value = currentSettings.updateInterval;
+  if (setTemp) setTemp.value = currentSettings.tempUnit;
+  if (setThemeModal) setThemeModal.value = currentSettings.theme;
+  if (setAutoclean) setAutoclean.checked = currentSettings.autoClean;
 
   applyTheme(currentSettings.theme);
   // Send initial settings to main process
   if (window.api && window.api.saveSettings) window.api.saveSettings(currentSettings);
 
   btnSettings.addEventListener('click', () => {
-    settingsModal.classList.remove('hidden');
+    if (settingsModal) settingsModal.classList.remove('hidden');
   });
 
-  btnCloseSettings.addEventListener('click', () => {
-    settingsModal.classList.add('hidden');
-  });
+  if (btnCloseSettings) {
+    btnCloseSettings.addEventListener('click', () => {
+      if (settingsModal) settingsModal.classList.add('hidden');
+    });
+  }
 
   [setBoot, setMinStart, setTray, setIntervalSelect, setTemp, setThemeModal, setAutoclean].forEach(el => {
-    el.addEventListener('change', saveAndApplySettings);
+    if (el) {
+      el.addEventListener('change', saveAndApplySettings);
+    }
   });
 }
 
