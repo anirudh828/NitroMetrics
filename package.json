@@ -1,0 +1,29 @@
+{
+  "name": "nitrometrics",
+  "version": "1.0.0",
+  "description": "A beautiful, frameless glassmorphic CPU/GPU system monitor for Windows.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "package": "electron-packager . NitroMetrics --platform=win32 --arch=x64 --overwrite"
+  },
+  "keywords": [
+    "system",
+    "monitor",
+    "cpu",
+    "gpu",
+    "windows",
+    "electron"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-packager": "^17.1.2",
+    "png-to-ico": "^3.0.1"
+  },
+  "dependencies": {
+    "systeminformation": "^5.31.6"
+  }
+}

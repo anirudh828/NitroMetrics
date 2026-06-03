@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NitroMetrics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+<div class="window-frame">
+  <!-- Custom Frameless Titlebar -->
+  <header class="titlebar">
+    <div class="titlebar-logo">
+      <span class="logo-text">NITRO<span class="logo-accent">METRICS</span></span>
+    </div>
+    <div class="titlebar-actions">
+      <!-- Settings Button -->
+      <button id="btn-settings" class="control-btn" title="Settings">
+        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <!-- Light/Dark Mode Toggle -->
+      <button id="btn-theme-toggle" class="control-btn theme-toggle-btn" title="Toggle Light/Dark Mode">
+        <svg id="icon-sun" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="hidden">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="icon-moon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <!-- Game Mode Boost Switch -->
+      <label class="game-boost-container" title="Game Boost: Sets power scheme to Performance, cleans memory and temp cache">
+        <input type="checkbox" id="chk-game-boost">
+        <span class="game-boost-btn">
+          <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" class="boost-icon">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>GAME BOOST</span>
+        </span>
+      </label>
+    </div>
+    <div class="titlebar-controls">
+      <button id="btn-compact" title="Toggle Float Widget" class="control-btn">
+        <svg class="icon-compress" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <rect x="9" y="9" width="12" height="12" rx="1" ry="1" fill="rgba(255,255,255,0.1)"></rect>
+        </svg>
+        <svg class="icon-expand" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display: none;">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+      <button id="btn-minimize" title="Minimize" class="control-btn">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+      <button id="btn-close" title="Close" class="control-btn close-btn">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- SYSTEM SUMMARY BANNER -->
+    <section class="sys-summary">
+      <div class="summary-item">
+        <span class="summary-label">CPU</span>
+        <span id="txt-cpu-model" class="summary-value">Detecting Processor...</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">GPU</span>
+        <span id="txt-gpu-model" class="summary-value">Detecting Graphics...</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">UPTIME</span>
+        <span id="txt-uptime" class="summary-value">00:00:00</span>
+      </div>
+    </section>
+
+    <!-- METRICS GRID -->
+    <section class="metrics-grid">
+      
+      <!-- CPU CARD -->
+      <div class="card cpu-card">
+        <div class="card-glow"></div>
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--accent-cpu)" stroke-width="2" fill="none" class="card-icon">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <line x1="9" y1="1" x2="9" y2="4"></line>
+              <line x1="15" y1="1" x2="15" y2="4"></line>
+              <line x1="9" y1="20" x2="9" y2="23"></line>
+              <line x1="15" y1="20" x2="15" y2="23"></line>
+              <line x1="20" y1="9" x2="23" y2="9"></line>
+              <line x1="20" y1="15" x2="23" y2="15"></line>
+              <line x1="1" y1="9" x2="4" y2="9"></line>
+              <line x1="1" y1="15" x2="4" y2="15"></line>
+            </svg>
+            <span>Processor</span>
+          </div>
+          <div class="card-header-stats">
+            <span id="lbl-cpu-speed" class="tech-font">0 GHz</span>
+          </div>
+        </div>
+        <div class="card-content radial-layout">
+          <div class="radial-gauge-container">
+            <svg class="radial-gauge" viewBox="0 0 120 120">
+              <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+              <circle id="gauge-cpu" class="gauge-fill cpu-fill" cx="60" cy="60" r="50" stroke-dasharray="314.15" stroke-dashoffset="314.15"></circle>
+            </svg>
+            <div class="gauge-overlay">
+              <span id="val-cpu-load" class="gauge-value tech-font">0%</span>
+              <span class="gauge-label">LOAD</span>
+            </div>
+          </div>
+          <div class="details-row">
+            <div class="detail-item">
+              <span class="detail-label">Cores / Threads</span>
+              <span id="lbl-cpu-cores" class="detail-val tech-font">--</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Temperature</span>
+              <span id="lbl-cpu-temp" class="detail-val tech-font warning-text">Locked 🔒</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="process-section">
+          <div class="section-title-small">Top CPU Tasks (Click to End)</div>
+          <div id="cpu-process-list" class="mini-process-list">
+            <div class="proc-row-placeholder">Gathering tasks...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GPU CARD -->
+      <div class="card gpu-card">
+        <div class="card-glow"></div>
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--accent-gpu)" stroke-width="2" fill="none" class="card-icon">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="6" y1="19" x2="6" y2="21"></line>
+              <line x1="18" y1="19" x2="18" y2="21"></line>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Graphics</span>
+          </div>
+          <div class="card-header-stats">
+            <span id="lbl-gpu-vram" class="tech-font">0 GB / 0 GB</span>
+          </div>
+        </div>
+        <div class="card-content radial-layout">
+          <div class="radial-gauge-container">
+            <svg class="radial-gauge" viewBox="0 0 120 120">
+              <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+              <circle id="gauge-gpu" class="gauge-fill gpu-fill" cx="60" cy="60" r="50" stroke-dasharray="314.15" stroke-dashoffset="314.15"></circle>
+            </svg>
+            <div class="gauge-overlay">
+              <span id="val-gpu-load" class="gauge-value tech-font">0%</span>
+              <span class="gauge-label">LOAD</span>
+            </div>
+          </div>
+          <div class="details-row">
+            <div class="detail-item">
+              <span class="detail-label">VRAM Usage</span>
+              <span id="lbl-gpu-vram-pct" class="detail-val tech-font">0%</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">GPU Temp</span>
+              <span id="lbl-gpu-temp" class="detail-val tech-font">0°C</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMORY CARD -->
+      <div class="card ram-card">
+        <div class="card-glow"></div>
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--accent-ram)" stroke-width="2" fill="none" class="card-icon">
+              <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+              <line x1="6" y1="6" x2="6" y2="9"></line>
+              <line x1="10" y1="6" x2="10" y2="9"></line>
+              <line x1="14" y1="6" x2="14" y2="9"></line>
+              <line x1="18" y1="6" x2="18" y2="9"></line>
+              <line x1="6" y1="15" x2="6" y2="18"></line>
+              <line x1="10" y1="15" x2="10" y2="18"></line>
+              <line x1="14" y1="15" x2="14" y2="18"></line>
+              <line x1="18" y1="15" x2="18" y2="18"></line>
+            </svg>
+            <span>Memory (RAM)</span>
+          </div>
+          <div class="card-header-stats">
+            <span id="lbl-ram-used" class="tech-font">0.0 GB</span>
+            <span class="separator">/</span>
+            <span id="lbl-ram-total" class="tech-font">0.0 GB</span>
+          </div>
+        </div>
+        <div class="card-content linear-layout">
+          <div class="linear-bar-container">
+            <div class="bar-header">
+              <span class="bar-percentage tech-font" id="val-ram-pct">0%</span>
+              <span class="bar-label">SYSTEM COMMITTED</span>
+            </div>
+            <div class="bar-bg">
+              <div id="bar-ram-fill" class="bar-fill ram-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="details-row mt-sm">
+            <div class="detail-item">
+              <span class="detail-label">Available RAM</span>
+              <span id="lbl-ram-free" class="detail-val tech-font">0.0 GB</span>
+            </div>
+          </div>
+          <div class="card-divider"></div>
+          <div class="action-section">
+            <button id="btn-optimize-ram" class="action-btn">
+              <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.5" fill="none" class="btn-icon">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+              </svg>
+              <span>Optimize RAM</span>
+            </button>
+            <div class="action-info-group">
+              <span id="lbl-optimize-status" class="action-status"></span>
+              <span id="lbl-total-freed" class="action-total-freed">Total freed: 0 MB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPLIT COLUMN FOR DISK & NETWORK -->
+      <div class="split-column">
+        
+        <!-- DISK STORAGE CARD -->
+        <div class="card disk-card">
+          <div class="card-glow"></div>
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--accent-disk)" stroke-width="2" fill="none" class="card-icon">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <circle cx="8" cy="8" r="1"></circle>
+                <circle cx="8" cy="16" r="1"></circle>
+              </svg>
+              <span>Storage</span>
+            </div>
+          </div>
+          <div id="disk-list" class="card-content linear-layout compact-scroll">
+            <div class="disk-item-placeholder">Scanning...</div>
+          </div>
+          <div class="card-divider"></div>
+          <div class="action-section">
+            <button id="btn-clear-temp" class="action-btn disk-btn">
+              <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.5" fill="none" class="btn-icon">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              <span>Clean</span>
+            </button>
+            <div class="action-info-group">
+              <span id="lbl-clear-temp-status" class="action-status"></span>
+              <span id="lbl-total-temp-freed" class="action-total-freed-short">0 MB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- NETWORK SPEED CARD -->
+        <div class="card network-card">
+          <div class="card-glow"></div>
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--accent-net)" stroke-width="2" fill="none" class="card-icon">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              </svg>
+              <span>Network</span>
+            </div>
+          </div>
+          <div class="card-content network-layout">
+            <div class="net-speed-row">
+              <div class="net-speed-label">
+                <svg viewBox="0 0 24 24" width="11" height="11" stroke="var(--accent-cpu)" stroke-width="2.5" fill="none">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+                <span>DOWN</span>
+              </div>
+              <span id="lbl-net-down" class="net-speed-val tech-font">0.0 KB/s</span>
+            </div>
+            
+            <div class="net-speed-row">
+              <div class="net-speed-label">
+                <svg viewBox="0 0 24 24" width="11" height="11" stroke="var(--accent-ram)" stroke-width="2.5" fill="none">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+                <span>UP</span>
+              </div>
+              <span id="lbl-net-up" class="net-speed-val tech-font">0.0 KB/s</span>
+            </div>
+            
+            <div class="net-mini-chart-container">
+              <canvas id="net-sparkline" width="120" height="36"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- LIVE CHARTS PANEL -->
+    <section class="charts-panel card">
+      <div class="card-glow"></div>
+      <div class="card-header">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--text-secondary)" stroke-width="2" fill="none" class="card-icon">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          <span>Activity History (Load %)</span>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item"><span class="legend-dot cpu-dot"></span><span>CPU</span></div>
+          <div class="legend-item"><span class="legend-dot gpu-dot"></span><span>GPU</span></div>
+        </div>
+      </div>
+      <div class="card-content chart-container">
+        <canvas id="chart-canvas" width="770" height="160"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- COMPACT WIDGET INTERFACE -->
+  <div class="compact-container">
+    <div class="mini-box">
+      <div class="mini-box-header">
+        <span class="mini-label">CPU:</span>
+        <span id="widget-cpu-load" class="mini-val tech-font">0%</span>
+      </div>
+      <canvas id="widget-cpu-sparkline" width="110" height="20" class="mini-sparkline"></canvas>
+      <div class="mini-box-footer">
+        <span class="mini-sub">Temp:</span>
+        <span id="widget-cpu-temp" class="mini-sub-val tech-font">--°C</span>
+      </div>
+    </div>
+
+    <div class="mini-box">
+      <div class="mini-box-header">
+        <span class="mini-label">GPU:</span>
+        <span id="widget-gpu-load" class="mini-val tech-font">0%</span>
+      </div>
+      <canvas id="widget-gpu-sparkline" width="110" height="20" class="mini-sparkline"></canvas>
+      <div class="mini-box-footer">
+        <span class="mini-sub">Temp:</span>
+        <span id="widget-gpu-temp" class="mini-sub-val tech-font">0°C</span>
+      </div>
+    </div>
+
+    <div class="mini-box">
+      <div class="mini-box-header">
+        <span class="mini-label">RAM:</span>
+        <span id="widget-ram-pct" class="mini-val tech-font">0%</span>
+      </div>
+      <div class="mini-box-footer mini-ram-footer">
+        <span id="widget-ram-val" class="mini-sub-val tech-font">0.0 / 0.0 GB</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin warning / instructions banner -->
+  <div id="admin-tip" class="floating-banner hidden">
+    <div class="banner-content">
+      <svg class="banner-icon" viewBox="0 0 24 24" width="16" height="16" stroke="var(--accent-warning)" stroke-width="2" fill="none">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <span>CPU Temperature locked. Launch app as **Administrator** to view processor thermal metrics.</span>
+      <button id="btn-close-banner" class="banner-close">&times;</button>
+    </div>
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button id="btn-close-settings" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="settings-group">
+          <h3>Startup & Behavior</h3>
+          <div class="setting-item">
+            <label for="set-boot">Start on Boot</label>
+            <input type="checkbox" id="set-boot">
+          </div>
+          <div class="setting-item">
+            <label for="set-min-start">Start Minimized</label>
+            <input type="checkbox" id="set-min-start">
+          </div>
+          <div class="setting-item">
+            <label for="set-tray">Minimize to Tray on Close</label>
+            <input type="checkbox" id="set-tray">
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Monitoring & Interface</h3>
+          <div class="setting-item">
+            <label for="set-interval">Update Interval</label>
+            <select id="set-interval" class="settings-select">
+              <option value="500">0.5 Seconds</option>
+              <option value="1000">1.0 Seconds</option>
+              <option value="2000">2.0 Seconds</option>
+              <option value="5000">5.0 Seconds</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label for="set-temp">Temperature Unit</label>
+            <select id="set-temp" class="settings-select">
+              <option value="C">Celsius (°C)</option>
+              <option value="F">Fahrenheit (°F)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label for="set-theme-modal">Theme Accent Color</label>
+            <select id="set-theme-modal" class="settings-select">
+              <option value="cyan">Electric Cyan</option>
+              <option value="matrix">Emerald Matrix</option>
+              <option value="amethyst">Amethyst Haze</option>
+              <option value="crimson">Crimson Protocol</option>
+              <option value="amber">Amber Sunrise</option>
+              <option value="sapphire">Sapphire Blue</option>
+              <option value="ruby">Ruby Red</option>
+              <option value="pink">Neon Pink</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Optimization</h3>
+          <div class="setting-item">
+            <label for="set-autoclean">RAM Auto-Clean (>85%)</label>
+            <input type="checkbox" id="set-autoclean">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
